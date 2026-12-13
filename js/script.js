@@ -132,15 +132,31 @@ if (firstFaq) {
 }
 
 // =============================================
-// 5. MEDICIÓN DE CLICS EN WHATSAPP
-// Envía el evento a Google Analytics (gtag) si está activado en index.html.
+// 5. SELECCIÓN DE PLAN
 // =============================================
-document.addEventListener('click', (event) => {
-    const link = event.target.closest('a[href*="wa.me"]');
-    if (!link || typeof window.gtag !== 'function') return;
-    window.gtag('event', 'whatsapp_click', {
-        link_label: link.dataset.track || (link.textContent || '').trim().slice(0, 40),
-        link_url: link.href
+const planButtons = document.querySelectorAll('.plan-select');
+const planSelection = document.getElementById('plan-selection');
+const planSelectionText = planSelection?.querySelector('.plan-selection-text');
+const planSelectionCta = document.getElementById('plan-selection-cta');
+
+planButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        const card = button.closest('.plan-card');
+
+        document.querySelectorAll('.plan-card.selected').forEach(selectedCard => {
+            selectedCard.classList.remove('selected');
+        });
+        card.classList.add('selected');
+        planSelection?.classList.add('selected');
+
+        const planName = button.dataset.plan;
+        if (planSelectionText) {
+            planSelectionText.textContent = `Plan ${planName} seleccionado. Cuéntanos brevemente sobre tu negocio y te responderemos con una propuesta clara.`;
+        }
+        if (planSelectionCta) {
+            planSelectionCta.href = `https://wa.me/51945625991?text=${button.dataset.message}`;
+            planSelectionCta.textContent = `Continuar con ${planName} por WhatsApp`;
+        }
     });
 });
 
@@ -217,18 +233,11 @@ function drawParticles() {
     animFrame = requestAnimationFrame(drawParticles);
 }
 
-const smallScreen = window.matchMedia('(max-width: 767px)');
-
 function startParticles() {
     if (!canvas || !ctx) return;
     cancelAnimationFrame(animFrame);
     resizeCanvas();
     createParticles();
-    // En celulares no se anima el fondo: ahorra batería y datos de CPU.
-    if (smallScreen.matches) {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        return;
-    }
     if (!reduceMotion.matches && !document.hidden) drawParticles();
 }
 
@@ -244,10 +253,7 @@ window.addEventListener('resize', () => {
 
 document.addEventListener('visibilitychange', () => {
     if (document.hidden) cancelAnimationFrame(animFrame);
-    else if (!reduceMotion.matches && !smallScreen.matches) {
-        cancelAnimationFrame(animFrame);
-        drawParticles();
-    }
+    else if (!reduceMotion.matches) drawParticles();
 });
 
 reduceMotion.addEventListener('change', startParticles);

@@ -10,7 +10,7 @@
     --primary-hover:  #651fff;
     --primary-glow:   rgba(124, 77, 255, 0.35);
     --secondary:      #00e5ff;
-    --accent:         #ff4081;
+    --accent:         #b69cff;
     --green:          #4ade80;
     --text-light:     #f0eeff;
     --text-gray:      #8a8aaa;
@@ -1703,6 +1703,48 @@ nav a:hover::after {
 }
 .plan-btn--featured:hover { background: var(--primary-hover); }
 
+.plan-card.selected {
+    border-color: var(--secondary);
+    box-shadow: 0 16px 42px rgba(0,229,255,0.14);
+}
+.plan-card.selected .plan-btn {
+    background: rgba(0,229,255,0.12);
+    border-color: var(--secondary);
+    color: var(--secondary);
+}
+.plan-card.selected .plan-btn::after {
+    content: ' ✓';
+}
+
+.plan-selection {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    max-width: 760px;
+    margin: 28px auto 0;
+    padding: 14px 16px 14px 20px;
+    background: rgba(124,77,255,0.08);
+    border: 1px solid var(--border-purple);
+    border-radius: var(--radius-sm);
+    color: var(--text-gray);
+    font-size: 0.86rem;
+}
+.plan-selection.selected {
+    border-color: rgba(0,229,255,0.45);
+    background: rgba(0,229,255,0.07);
+}
+.plan-selection-cta {
+    flex-shrink: 0;
+    padding: 10px 14px;
+    border-radius: 7px;
+    background: var(--whatsapp);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+.plan-selection-cta:hover { background: #1da851; }
+
 .plans-note {
     text-align: center;
     font-size: 0.82rem;
@@ -2028,6 +2070,12 @@ html.no-js .animate-on-scroll {
     .problem-visual  { flex-direction: column; }
     .founder-photo   { align-self: center; }
     .founder-photo img { width: 200px; height: 200px; }
+    .plan-selection {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+    .plan-selection-cta { text-align: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2041,4 +2089,174 @@ html.no-js .animate-on-scroll {
         opacity: 1;
         transform: none;
     }
+}
+
+
+/* =============================================
+   DEMOS
+   ============================================= */
+.demos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.demo-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--transition), border-color var(--transition);
+}
+.demo-card:hover { transform: translateY(-5px); border-color: var(--border-purple); }
+
+.demo-thumb {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-mid);
+}
+.demo-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+    transition: transform 0.5s ease;
+}
+.demo-card:hover .demo-thumb img { transform: scale(1.04); }
+
+.demo-body {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.demo-rubro {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.demo-body h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text-light);
+}
+
+.demo-body p {
+    font-size: 0.87rem;
+    color: var(--text-gray);
+    line-height: 1.6;
+    flex: 1;
+}
+
+.demo-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+}
+.demo-actions a {
+    flex: 1;
+    text-align: center;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background var(--transition), border-color var(--transition), opacity var(--transition);
+}
+.demo-link {
+    color: var(--text-light);
+    border: 1px solid var(--border-purple);
+}
+.demo-link:hover { background: rgba(124,77,255,0.12); }
+.demo-wa {
+    color: #06210f;
+    background: var(--whatsapp);
+}
+.demo-wa:hover { opacity: 0.88; }
+
+.demos-note {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-gray);
+}
+.demos-note a { color: var(--secondary); font-weight: 600; text-decoration: none; }
+.demos-note a:hover { text-decoration: underline; }
+
+@media (max-width: 960px) {
+    .demos-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+    .demos-grid { grid-template-columns: 1fr; }
+}
+
+/* =============================================
+   PLANES — etiqueta de nivel y precio a cotizar
+   ============================================= */
+.plan-level {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+.plan-price--quote strong {
+    font-size: 1.6rem;
+    color: var(--text-light);
+}
+
+/* =============================================
+   PROCESO — tablet y celular
+   ============================================= */
+@media (max-width: 960px) {
+    .process-steps {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 36px 28px;
+    }
+    .step-content p { max-width: 260px; }
+}
+@media (max-width: 600px) {
+    .process-steps {
+        grid-template-columns: 1fr;
+        gap: 0;
+        max-width: 420px;
+        margin: 0 auto;
+    }
+    .process-step {
+        flex-direction: row;
+        align-items: flex-start;
+        text-align: left;
+        gap: 18px;
+        position: relative;
+        padding-bottom: 28px;
+    }
+    .process-step:not(:last-of-type)::after {
+        content: "";
+        position: absolute;
+        left: 28px;
+        top: 58px;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(180deg, var(--border-purple), rgba(124,77,255,0.05));
+    }
+    .step-number { width: 52px; height: 52px; margin-left: 3px; }
+    .step-content { padding-top: 4px; }
+    .step-content p { max-width: none; margin: 0; }
+}
+
+/* WhatsApp flotante: que no tape contenido al final en celular */
+@media (max-width: 600px) {
+    footer { padding-bottom: 72px; }
 }
