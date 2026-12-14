@@ -2260,3 +2260,51 @@ html.no-js .animate-on-scroll {
 @media (max-width: 600px) {
     footer { padding-bottom: 72px; }
 }
+
+/* =============================================
+   PLANES — versión 13/12/2026
+   ============================================= */
+.plans-grid { align-items: stretch; }
+.plan-card { gap: 12px; }
+.plan-name { font-size: 1.25rem; margin: 0; }
+.plan-subtitle {
+    text-transform: none; letter-spacing: 0; font-size: 0.85rem;
+    color: var(--text-gray); margin-top: -8px;
+}
+.plan-price {
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px;
+    margin: 6px 0 2px;
+}
+.plan-price strong { font-size: 2.3rem; }
+.plan-card:not(.plan-card--featured) .plan-price strong { color: var(--text-light); }
+.plan-price--quote strong { font-size: 1.75rem; }
+.plan-price--quote { flex-direction: column; align-items: flex-start; gap: 4px; }
+.plan-from, .plan-once { font-size: 0.82rem; color: var(--text-gray); }
+.plan-features li { align-items: flex-start; line-height: 1.45; }
+.plan-extra {
+    font-size: 0.8rem; color: var(--text-gray); line-height: 1.5;
+    padding: 10px 12px; border-radius: var(--radius-sm);
+    background: rgba(255,255,255,0.03); border: 1px dashed var(--border-purple);
+}
+.plan-extra strong { color: var(--accent); font-weight: 600; }
+.plan-btn { margin-top: auto; }
+a.plan-btn:focus-visible, .plan-selection-cta:focus-visible { outline: 2px solid var(--secondary); outline-offset: 3px; }
+
+.plans-included {
+    margin: 34px auto 0; max-width: 980px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 22px;
+    padding: 16px 22px; border-radius: var(--radius);
+    background: rgba(124,77,255,0.06); border: 1px solid var(--border-purple);
+}
+.plans-included-title { font-size: 0.78rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
+.plans-included ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin: 0; padding: 0; }
+.plans-included li { font-size: 0.86rem; color: var(--text-light); display: flex; gap: 7px; align-items: center; }
+.plan-selection { margin-top: 18px; }
+
+@media (max-width: 960px) {
+    .plans-grid { max-width: 520px; margin: 0 auto; }
+}
+@media (max-width: 600px) {
+    .plans-included { justify-content: flex-start; }
+    .plans-included ul { flex-direction: column; align-items: flex-start; }
+}
